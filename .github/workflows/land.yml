@@ -11,16 +11,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set -euo pipefail
+          set -uo pipefail
           U="Mozilla/5.0 (X11; Linux x86_64)"
-          curl -fsSL -A "$U" -o dashboard/app.js "https://d.uguu.se/CAqLbKijPGQE.js"
-          curl -fsSL -A "$U" -o lib/model.ts "https://h.uguu.se/bDWuRjTSziGk.ts"
-          curl -fsSL -A "$U" -o vendor/makefun-board.ts "https://n.uguu.se/QPxPRxOmwowL.ts"
-          curl -fsSL -A "$U" -o screenshots/1-board.png "https://d.uguu.se/aaoTAzuKlHqL.png"
-          curl -fsSL -A "$U" -o screenshots/2-detail.png "https://d.uguu.se/VqqBPEYmKQVa.png"
-          curl -fsSL -A "$U" -o screenshots/3-filtered.png "https://h.uguu.se/tQDPuOXqUCPa.png"
-      - run: |
-          set -euo pipefail
+          mkdir -p lib vendor screenshots
+          : > land-report.txt
+          for pair in \
+            "https://d.uguu.se/CAqLbKijPGQE.js dashboard/app.js" \
+            "https://h.uguu.se/bDWuRjTSziGk.ts lib/model.ts" \
+            "https://n.uguu.se/QPxPRxOmwowL.ts vendor/makefun-board.ts" \
+            "https://d.uguu.se/aaoTAzuKlHqL.png screenshots/1-board.png" \
+            "https://d.uguu.se/VqqBPEYmKQVa.png screenshots/2-detail.png" \
+            "https://h.uguu.se/tQDPuOXqUCPa.png screenshots/3-filtered.png" ; do
+            set -- $pair
+            if curl -fsSL -A "$U" -o "$2" "$1" ; then
+              echo "OK $(wc -c < "$2") $2" >> land-report.txt
+            else
+              echo "FAIL $2" >> land-report.txt
+            fi
+          done
+          cat land-report.txt
+      - if: always()
+        run: |
+          set -uo pipefail
           git config user.name "stanleyodujolejr"
           git config user.email "48694057+stanleyodujolejr@users.noreply.github.com"
           git rm -q .github/workflows/land.yml
