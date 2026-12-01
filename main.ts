@@ -39,6 +39,11 @@ function fail(message: string): never {
   process.exit(1);
 }
 
+/** Say what is wrong and carry on. */
+function warn(message: string): void {
+  process.stderr.write(`token radar: warning: ${message}\n`);
+}
+
 const inputArg = arg('input', '/input');
 const inputFile = inputArg.endsWith('.json') ? inputArg : join(inputArg, 'snapshot.json');
 if (!existsSync(inputFile)) fail(`no snapshot at ${inputFile}; pass --input <snapshot.json|directory>`);
@@ -81,7 +86,7 @@ if (!pageFiles.some((n) => n.endsWith('.css')) || !pageFiles.some((n) => n.endsW
   fail('dashboard/ needs at least one .css and one .js file: the gate checks for both');
 }
 const shots = copyDir(join(here, 'screenshots'), join(out, 'screenshots'));
-for (const name of shots) if (!IMAGE_NAME.test(name)) process.stderr.write(`token radar: warning: screenshots/${name} has a name the gate refuses\n`);
+for (const name of shots) if (!IMAGE_NAME.test(name)) warn(`screenshots/${name} has a name the gate refuses`);
 
 const watchlistCovered = snapshot.watchlist.filter((slug) => board.some((r) => r.slug === slug)).length;
 let dossierBytes: number | null = null;
