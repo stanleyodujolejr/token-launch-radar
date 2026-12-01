@@ -42,4 +42,70 @@ function fail(message: string): never {
 const inputArg = arg('input', '/input');
 const inputFile = inputArg.endsWith('.json') ? inputArg : join(inputArg, 'snapshot.json');
 if (!existsSync(inputFile)) fail(`no snapshot at ${inputFile}; pass --input <snapshot.json|directory>`);
-const out = arg('toutput', process.env.MAKEFUN_OUTPUT_DIR ?<€œ½½ÕÑÁÕÐœ¤ì()±•ÐÍ¹…ÁÍ¡½Ðì)ÑÉäì(€Í¹…ÁÍ¡½Ð€ôÁ…ÉÍ•M¹…ÁÍ¡½Ð¡É•…‘¥±•Må¹Œ¡¥¹ÁÕÑ¥±”°€ÕÑ˜àœ¤¤ì)ô…Ñ €¡•ÉÉ½È¤ì(€™…¥°¡•ÉÉ½È¥¹ÍÑ…¹•½˜M¹…ÁÍ¡½ÑÉÉ½È€ü•ÉÉ½È¹µ•ÍÍ…”€è½Õ±¹½ÐÉ•…€‘í¥¹ÁÕÑ¥±•ôè€‘íMÑÉ¥¹œ¡•ÉÉ½È¥õ€¤ì)ô()½¹ÍÐì‰½…É°É…‘…Èô€ô‰Õ¥±‘I…‘…È¡Í¹…ÁÍ¡½Ð¤ì)½¹ÍÐ¥ÍÍÕ”€ô‰½…É‘%ÍÍÕ”¡‰½…É°Í¹…ÁÍ¡½Ð¤ì)¥˜€¡¥ÍÍÕ”€„ôô¹Õ±°¤™…¥°¡Ñ¡”µ½‘•°ÝÉ½Ñ”„‰½…ÉÑ¡”…Ñ”É•™ÕÍ•Ìè€‘í¥ÍÍÕ•õ€¤ì()µ­‘¥ÉMå¹Œ¡½ÕÐ°ìÉ•ÕÉÍ¥Ù”èÑÉÕ”ô¤ì)ÝÉ¥Ñ•¥±•Må¹Œ¡©½¥¸¡½ÕÐ°€‰½…É¹©Í½¸œ¤°€‘í)M=8¹ÍÑÉ¥¹¥™ä¡ìÉ½ÝÌè‰½…Éô¥õq¹€¤ì)ÝÉ¥Ñ•¥±•Må¹Œ¡©½¥¸¡½ÕÐ°€‘…Ñ„¹©Ìœ¤°‘…Ñ…MÉ¥ÁÐ¡É…‘…È¤¤ì((¼¨¨½ÁäÉ•Õ±…È™¥±•Ì™É½´½¹”‘¥É•Ñ½Éä¥¹Ñ¼…¹½Ñ¡•È°Í­¥ÁÁ¥¹œ‘½Ð¹…µ•ÌìÉ•ÑÕÉ¸Ý¡…ÐÝ…Ì½Á¥•¸€¨¼)™Õ¹Ñ¥½¸½Áå¥È¡™É½´èÍÑÉ¥¹œ°Ñ¼èÍÑÉ¥¹œ¤èÍÑÉ¥¹mtì(€¥˜€ …•á¥ÍÑÍMå¹Œ¡™É½´¤¤É•ÑÕÉ¸mtì(€¥˜€¡•á¥ÍÑÍMå¹Œ¡Ñ¼¤¤ÉµMå¹Œ¡Ñ¼°ìÉ•ÕÉÍ¥Ù”èÑÉÕ”°™½É”èÑÉÕ”ô¤ì(€µ­‘¥ÉMå¹Œ¡Ñ¼°ìÉ•ÕÉÍ¥Ù”èÑÉÕ”ô¤ì(€½¹ÍÐ¹…µ•ÌèÍÑÉ¥¹mt€ômtì(€™½È€¡½¹ÍÐ¹…µ”½˜É•…‘‘¥ÉMå¹Œ¡™É½´¤¹Í½ÉÐ ¤¤ì(€€€¥˜€¡¹…µ”¹ÍÑ…ÉÑÍ]¥Ñ  œ¸œ¤¤½¹Ñ¥¹Õ”ì(€€€½¹ÍÐÁ…Ñ €ô©½¥¸¡™É½´°¹…µ”¤ì(€€€¥˜€ …ÍÑ…ÑMå¹Œ¡Á…Ñ ¤¹¥Í¥±” ¤¤½¹Ñ¥¹Õ”ì(€€€½Áå¥±•Må¹Œ¡Á…Ñ °©½¥¸¡Ñ¼°¹…µ”¤¤ì(€€€¹…µ•Ì¹ÁÕÍ ¡¹…µ”¤ì(€ô(€É•ÑÕÉ¸¹…µ•Ìì)ô()½¹ÍÐÁ…•¥±•Ì€ô½Áå¥È¡©½¥¸é¡•É”°€‘…Í¡‰½…Éœ¤°©½¥¸¡½ÕÐ°€‘…Í¡‰½…Éœ¤¤ì)¥˜€ …Á…•¥±•Ì¹¥¹±Õ‘•Ì ¥¹‘•à¹¡Ñµ°œ¤¤™…¥° ‘…Í¡‰½…É½¥¹‘•à¹¡Ñµ°¥Ìµ¥ÍÍ¥¹œœ¤ì)¥˜€ …Á…•¥±•Ì¹Í½µ” ¡¸¤€ôø¸¹•¹‘Í]¥Ñ  œ¹ÍÌœ¤¤ñð€…Á…•¥±•Ì¹Í½µ” ¡¸¤€ôø¸¹•¹‘Í]¥Ñ  œ¹©Ìœ¤¤¤ì(€™…¥° ‘…Í¡‰½…É¼¹••‘Ì…Ð±•…ÍÐ½¹”€¹ÍÌ…¹½¹”€¹©Ì™¥±”èÑ¡”…Ñ”¡•­Ì™½È‰½Ñ œ¤ì)ô)½¹ÍÐÍ¡½ÑÌ€ô½Áå¥È¡©½¥¸¡¡•É”°€ÍÉ••¹Í¡½ÑÌœ¤°©½¥¸¡½ÕÐ°€ÍÉ••¹Í¡½ÑÌœ¤¤ì)™½È€¡½¹ÍÐ¹…µ”½˜Í¡½ÑÌ¤¥˜€ …%5}95¹Ñ•ÍÐ¡¹…µ”¤¤ÁÉ½•ÍÌ¹ÍÑ‘•ÉÈ¹ÝÉ¥Ñ”¡Ñ½­•¸É…‘…ÈèÝ…É¹¥¹œèÍÉ••¹Í¡½ÑÌ¼‘í¹…µ•ô¡…Ì„¹…µ”Ñ¡”…Ñ”É•™ÕÍ•Íq¹€¤ì()½¹ÍÐÝ…Ñ¡±¥ÍÑ½Ù•É•€ôÍ¹…ÁÍ¡½Ð¹Ý…Ñ¡±¥ÍÐ¹™¥±Ñ•È ¡Í±Õœ¤€ôø‰½…É¹Í½µ” ¡È¤€ôøÈ¹Í±Õœ€ôôôÍ±Õœ¤¤¹±•¹Ñ ì)±•Ð‘½ÍÍ¥•É	åÑ•Ìè¹Õµ‰•Èð¹Õ±°€ô¹Õ±°ì)¥˜€¡Í¡½ÑÌ¹±•¹Ñ €øô€Ì¤ì(€ÝÉ¥Ñ•¥±•Må¹Œ (€€€©½¥¸¡½ÕÐ°€‘½ÍÍ¥•È¹©Í½¸œ¤°(€€€‰Õ¥±‘½ÍÍ¥•È¡½ÕÐ°ìÑ•áÑ}µ…á}‰åÑ•ÌèQaQ}5a}	eQL°ÍÉ••¹Í¡½ÑÌèMI9M!=Q}@°‘…Í¡‰½…ÉèM!	=I}@ô¤°(€€¤ì(€‘½ÍÍ¥•É	åÑ•Ì€ôÍÑ…ÑMå¹Œ¡©½¥¸¡½ÕÐ°€‘½ÍÍ¥•È¹©Í½¸œ¤¤¹Í¥é”ì)ô•±Í”ì(€ÁÉ½•ÍÌ¹ÍÑ‘•ÉÈ¹ÝÉ¥Ñ” (€€€Ñ½­•¸É…‘…ÈèÍÉ••¹Í¡½ÑÌ¼¡½±‘Ì€‘íÍ¡½ÑÌ¹±•¹Ñ¡ô¥µ…”‘íÍ¡½ÑÌ¹±•¹Ñ €ôôô€Ä€ü€œœ€è€Ìôì€€¬(€€€€€‘½ÍÍ¥•È¹©Í½¸¥ÌÝÉ¥ÑÑ•¸½¹”Ñ¡É•”…É”¥¸Á±…”€¡Ñ¡”…Ñ”Ý…¹ÑÌÑ¡”‰½…É°„‘•Ñ…¥°Ù¥•Ü…¹„™¥±Ñ•É•Ù¥•Ü¥q¹€°(€€¤ì)ô()½¹ÍÐÑ½À€ô‰½…É‘lÁt„ì)½¹ÍÐ™¥ÉÍÑ…É±ä€ô‰½…É¹™¥¹ ¡È¤€ôø€…Í¹…ÁÍ¡½Ð¹Ý…Ñ¡±¥ÍÐ¹¥¹±Õ‘•Ì¡È¹Í±Õœ¤¤ì)ÁÉ½•ÍÌ¹ÍÑ‘½ÕÐ¹ÝÉ¥Ñ” (€Ñ½­•¸É…‘…Èè€‘íÍ¹…ÁÍ¡½Ð¹ÁÉ½Ñ½½±Ì¹±•¹Ñ¡ôÁÉ½Ñ½½±Ì¥¸Ñ¡”Í¹…ÁÍ¡½Ð°€‘íÍ¹…ÁÍ¡½Ð¹Ý…Ñ¡±¥ÍÐ¹±•¹Ñ¡ô½¸Ñ¡”Ý…Ñ¡±¥ÍÐ°€‘íÉ…‘…È¹ÁÉ•}Ñ½­•¹}½Õ¹ÑôÁÉ”µÑ½­•¹q¹€€¬(€€€Ñ½­•¸É…‘…Èè‰½…É€‘í‰½…É¹±•¹Ñ¡ôÉ½ÝÌ€ ‘íÝ…Ñ¡±¥ÍÑ½Ù•É•‘ô¼‘íÍ¹…ÁÍ¡½Ð¹Ý…Ñ¡±¥ÍÐ¹±•¹Ñ¡ôÝ…Ñ¡±¥ÍÐ°€‘íÉ…‘…È¹•…É±å}Í¥é•ô•…É±ä¤°€€¬(€€€Ñ½À€‘íÑ½À¹¹…µ•ô…Ð€‘íÑ½À¹¥µÁ±¥•‘}Ù…±Õ•}ÕÍ¹Ñ½1½…±•MÑÉ¥¹œ •¸µULœ¥õ€€¬(€€€€‘í™¥ÉÍÑ…É±ä€ôôôÕ¹‘•™¥¹•€ü€œœ€è€°™¥ÉÍÐ•…É±äÉ½Ü€‘í™¥ÉÍÑ…É±ä¹¹…µ•ô€ Œ‘í™¥ÉÍÑ…É±ä¹É…¹­ô¥õq¹€€¬(€€€Ñ½­•¸É…‘…Èè€‘íÉ…‘…È¹±¥Ù•}½Õ¹Ñô±¥Ù”µÑ½­•¸ÁÉ½Ñ½½±ÌÍ•Ð…Í¥‘”™É½´Ñ¡”É…¹­¥¹q¹€€¬(€€€Ñ½­•¸É…‘…ÈèÝÉ½Ñ”‰½…É¹©Í½¸°‘…Ñ„¹©Ì°‘…Í¡‰½…É¼€ ‘íÁ…•¥±•Ì¹±•¹Ñ¡ô™¥±•Ì¤°ÍÉ••¹Í¡½ÑÌ¼€ ‘íÍ¡½ÑÌ¹±•¹Ñ¡ô¥€€¬(€€€€‘í‘½ÍÍ¥•É	åÑ•Ì€ôôô¹Õ±°€ü€œœ€è€°‘½ÍÍ¥•È¹©Í½¸€ ‘í‘½ÍÍ¥•É	åÑ•Íô‰åÑ•Ì¥õq¹€°(¤ì
+const out = arg('output', process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
+
+let snapshot;
+try {
+  snapshot = parseSnapshot(readFileSync(inputFile, 'utf8'));
+} catch (error) {
+  fail(error instanceof SnapshotError ? error.message : `could not read ${inputFile}: ${String(error)}`);
+}
+
+const { board, radar } = buildRadar(snapshot);
+const issue = boardIssue(board, snapshot);
+if (issue !== null) fail(`the model wrote a board the gate refuses: ${issue}`);
+
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, 'board.json'), `${JSON.stringify({ rows: board })}\n`);
+writeFileSync(join(out, 'data.js'), dataScript(radar));
+
+/** Copy regular files from one directory into another, skipping dot names; return what was copied. */
+function copyDir(from: string, to: string): string[] {
+  if (!existsSync(from)) return [];
+  if (existsSync(to)) rmSync(to, { recursive: true, force: true });
+  mkdirSync(to, { recursive: true });
+  const names: string[] = [];
+  for (const name of readdirSync(from).sort()) {
+    if (name.startsWith('.')) continue;
+    const path = join(from, name);
+    if (!statSync(path).isFile()) continue;
+    copyFileSync(path, join(to, name));
+    names.push(name);
+  }
+  return names;
+}
+
+const pageFiles = copyDir(join(here, 'dashboard'), join(out, 'dashboard'));
+if (!pageFiles.includes('index.html')) fail('dashboard/index.html is missing');
+if (!pageFiles.some((n) => n.endsWith('.css')) || !pageFiles.some((n) => n.endsWith('.js'))) {
+  fail('dashboard/ needs at least one .css and one .js file: the gate checks for both');
+}
+const shots = copyDir(join(here, 'screenshots'), join(out, 'screenshots'));
+for (const name of shots) if (!IMAGE_NAME.test(name)) process.stderr.write(`token radar: warning: screenshots/${name} has a name the gate refuses\n`);
+
+const watchlistCovered = snapshot.watchlist.filter((slug) => board.some((r) => r.slug === slug)).length;
+let dossierBytes: number | null = null;
+if (shots.length >= 3) {
+  writeFileSync(
+    join(out, 'dossier.json'),
+    buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAP, dashboard: DASHBOARD_CAP }),
+  );
+  dossierBytes = statSync(join(out, 'dossier.json')).size;
+} else {
+  process.stderr.write(
+    `token radar: screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}; ` +
+      `dossier.json is written once three are in place (the gate wants the board, a detail view and a filtered view)\n`,
+  );
+}
+
+const top = board[0]!;
+const firstEarly = board.find((r) => !snapshot.watchlist.includes(r.slug));
+process.stdout.write(
+  `token radar: ${snapshot.protocols.length} protocols in the snapshot, ${snapshot.watchlist.length} on the watchlist, ${radar.pre_token_count} pre-token\n` +
+    `token radar: board ${board.length} rows (${watchlistCovered}/${snapshot.watchlist.length} watchlist, ${radar.early_size} early), ` +
+    `top ${top.name} at $${top.implied_value_usd.toLocaleString('en-US')}` +
+    `${firstEarly === undefined ? '' : `, first early row ${firstEarly.name} (#${firstEarly.rank})`}\n` +
+    `token radar: ${radar.live_count} live-token protocols set aside from the ranking\n` +
+    `token radar: wrote board.json, data.js, dashboard/ (${pageFiles.length} files), screenshots/ (${shots.length})` +
+    `${dossierBytes === null ? '' : `, dossier.json (${dossierBytes} bytes)`}\n`,
+);
