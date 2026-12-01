@@ -1,0 +1,6 @@
+OK 23318 dashboard/app.js
+OK 27712 lib/model.ts
+OK 19788 vendor/makefun-board.ts
+OK 363340 screenshots/1-board.png
+OK 353609 screenshots/2-detail.png
+OK 137557 screenshots/3-filtered.png
